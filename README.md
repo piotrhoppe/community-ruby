@@ -41,7 +41,25 @@ Every contribution is greatly appreciated. Thank you for supporting open source 
 * [Community Ruby Documentation](https://piotrhoppe.github.io/community-ruby-documentation) - Basend on the [Old Ruby Plugin Wiki](https://web.archive.org/web/20111030214144/http://wiki.netbeans.org/Ruby) 
 
 ## Installation
-### Community Ruby plugin
+
+### Community Ruby plugin (update center - recommended)
+Install the **Community Ruby Update Center** router plugin once (from the
+[NetBeans Plugin Portal](https://plugins.netbeans.apache.org) or
+[Maven Central](https://central.sonatype.com/artifact/io.github.piotrhoppe.communityruby.updatecenter/updatecenter)),
+then let the IDE install and update all Community Ruby modules from the
+project's own update center:
+
+1. run NetBeans and go to "Tools|Plugins > Settings" tab
+2. click on "Add" button, name it e.g. `Community Ruby` and set the URL to
+   `https://piotrhoppe.github.io/community-ruby/updates.xml.gz`
+3. go to "Available Plugins" tab, select the **Community Ruby Kit** plugin
+   (category *Ruby*) and click "Install"
+
+Updates of all Community Ruby modules will then arrive from the Community Ruby
+update center; the router plugin itself is updated from the NetBeans Plugin
+Portal.
+
+### Community Ruby plugin (manual)
 - go to [releases](https://github.com/piotrhoppe/community-ruby/releases) and
 download latest release.
 - unpack downloaded file

@@ -43,7 +43,7 @@ runs:
         CENTRAL_NAMESPACES_VERIFIED: ${{ inputs.central-namespaces-verified }}
       run: |
         if [ "$CENTRAL_NAMESPACES_VERIFIED" != "true" ]; then
-          echo "::error::Set CENTRAL_NAMESPACES_VERIFIED=true after confirming ownership of org.netbeans.libs, org.netbeans.modules, org.netbeans.modules.jellytools.ruby, org.netbeans.modules.ruby, and org.netbeans.modules.ruby.rhtml."
+          echo "::error::Set CENTRAL_NAMESPACES_VERIFIED=true after confirming ownership of org.netbeans.libs, org.netbeans.modules, org.netbeans.modules.jellytools.ruby, org.netbeans.modules.ruby, org.netbeans.modules.ruby.rhtml, io.github.piotrhoppe.communityruby, and io.github.piotrhoppe.communityruby.updatecenter."
           exit 1
         fi
         if ! grep -q '<licenses>' pom.xml; then

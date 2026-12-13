@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.piotrhoppe.communityruby</groupId>
+        <artifactId>community-ruby</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <groupId>io.github.piotrhoppe.communityruby.updatecenter</groupId>
+    <artifactId>updatecenter</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>nbm</packaging>
+
+    <name>ruby.updatecenter</name>
+    <description>Router plugin that registers the Community Ruby update center in Apache NetBeans, so the Ruby and Ruby on Rails support modules can be installed and updated from the project's own update infrastructure. Install this plugin, then add the update center in Tools &gt; Plugins &gt; Settings &gt; Add (URL: https://piotrhoppe.github.io/community-ruby/updates.xml.gz) and install the "Community Ruby Kit". See https://github.com/piotrhoppe/community-ruby for details.</description>
+
+    <build>
+        <finalName>ruby-updatecenter-${version}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.netbeans.utilities</groupId>
+                <artifactId>nbm-maven-plugin</artifactId>
+                <extensions>true</extensions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
+                    </archive>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadoc-placeholder</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <classesDirectory>${project.basedir}/src/central-javadoc</classesDirectory>
+                            <classifier>javadoc</classifier>
+                            <includes>
+                                <include>README.md</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- No module dependencies on purpose: the router NBM is published once on the
+         Plugin Portal (via Maven Central) and must stay stable over time. -->
+</project>
