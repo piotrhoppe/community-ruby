@@ -229,7 +229,7 @@ public final class ExecutionUtils {
 
                 InstalledFileLocator locator = InstalledFileLocator.getDefault();
                 File f =
-                        locator.locate("modules/org-netbeans-modules-ruby-project.jar", // NOI18N
+                        locator.locate("modules/io-github-piotrhoppe-communityruby-project.jar", // NOI18N
                         null, false); // NOI18N
 
                 if (f == null) {

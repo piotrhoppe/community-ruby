@@ -508,7 +508,7 @@ public final class RubyCoverageProvider implements CoverageProvider {
         }
 
         InstalledFileLocator locator = InstalledFileLocator.getDefault();
-        File script = locator.locate("coverage/rcov_wrapper.rb", "org-netbeans-modules-ruby-codecoverage.jar", false); // NOI18N
+        File script = locator.locate("coverage/rcov_wrapper.rb", "io-github-piotrhoppe-communityruby-codecoverage.jar", false); // NOI18N
         assert script != null;
 
         String target = script.getPath();
@@ -538,7 +538,7 @@ public final class RubyCoverageProvider implements CoverageProvider {
             // Copy existing env instead of just adding to it in case it's immutable (such as Collections.emptyMap())
             additionalEnv = new HashMap<String, String>(additionalEnv);
 
-            File rakeWrapper = locator.locate("coverage/rake_wrapper.rb", "org-netbeans-modules-ruby-codecoverage.jar", false);
+            File rakeWrapper = locator.locate("coverage/rake_wrapper.rb", "io-github-piotrhoppe-communityruby-codecoverage.jar", false);
             assert rakeWrapper != null;
             additionalEnv.put("NB_RAKE_WRAPPER", rakeWrapper.getPath()); // NOI18N
             additionalEnv.put("NB_RCOV_PATH", rcov.getPath()); // NOI18N

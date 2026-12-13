@@ -54,7 +54,7 @@ public final class InstalledFileLocatorImpl extends InstalledFileLocator {
     }
 
     public @Override File locate( String relativePath, String codeNameBase, boolean localized) {
-        if (relativePath.equals("modules/org-netbeans-modules-ruby-project.jar")) {
+        if (relativePath.equals("modules/io-github-piotrhoppe-communityruby-project.jar")) {
             return new File(TestUtil.getXTestJRubyHome().getParentFile(), relativePath.replace("/", File.separator));
         } else if ("coverage/rcov_wrapper.rb".equals(relativePath) || "coverage/rake_wrapper.rb".equals(relativePath)) {
             try {
