@@ -333,7 +333,7 @@ public final class RubyPlatform implements Comparable<RubyPlatform> {
             // On Windows, rake does funny things - you may only get a rake.bat
             InstalledFileLocator locator = InstalledFileLocator.getDefault();
 
-            File f = locator.locate("modules/org-netbeans-modules-ruby-project.jar", null, false); // NOI18N
+            File f = locator.locate("modules/io-github-piotrhoppe-communityruby-project.jar", null, false); // NOI18N
             if (f == null) throw new RuntimeException("Can't find cluster"); // NOI18N
 
             f = new File(f.getParentFile().getParentFile().getAbsolutePath() + File.separator + "rake"); // NOI18N
@@ -758,7 +758,7 @@ public final class RubyPlatform implements Comparable<RubyPlatform> {
         if (stubsFO == null) {
             // Core classes: Stubs generated for the "builtin" Ruby libraries.
             File clusterFile = InstalledFileLocator.getDefault().locate(
-                    "modules/org-netbeans-modules-ruby-project.jar", "org.netbeans.modules.ruby.project", false); // NOI18N
+                    "modules/io-github-piotrhoppe-communityruby-project.jar", "org.netbeans.modules.ruby.project", false); // NOI18N
 
             if (clusterFile != null) {
                 File rubyStubs =

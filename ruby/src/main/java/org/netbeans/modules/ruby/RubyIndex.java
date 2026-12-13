@@ -1808,7 +1808,7 @@ public final class RubyIndex {
         if (clusterUrl == null) {
             File f =
                 InstalledFileLocator.getDefault()
-                                    .locate("modules/org-netbeans-modules-ruby-editing.jar", null, false); // NOI18N
+                                    .locate("modules/io-github-piotrhoppe-communityruby-editing.jar", null, false); // NOI18N
 
             if (f == null) {
                 throw new RuntimeException("Can't find cluster");
