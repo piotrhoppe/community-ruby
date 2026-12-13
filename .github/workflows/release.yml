@@ -76,6 +76,12 @@ jobs:
           zip ../community-ruby-${{ steps.version.outputs.FULL_VERSION }}-nbms.zip *.nbm
           zip ../community-ruby-${{ steps.version.outputs.FULL_VERSION }}-update-center.zip *
 
+      - name: Upload update site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: update-site
+          path: target/netbeans_site
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -95,3 +101,34 @@ jobs:
           gpg-passphrase: ${{ secrets.GPG_PASSPHRASE }}
           central-namespaces-verified: ${{ vars.CENTRAL_NAMESPACES_VERIFIED }}
           new-version: ${{ steps.version.outputs.FULL_VERSION }}
+
+  deploy-update-site:
+    runs-on: ubuntu-latest
+    needs: release
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Download update site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: update-site
+          path: netbeans_site
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: netbeans_site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
